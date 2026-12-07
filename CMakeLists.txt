@@ -23,7 +23,7 @@ project("UnleashedRecomp-ALL")
 set(UNLEASHED_RECOMP_BUNDLE_ID "io.github.koels.UnleashedRecomp" CACHE STRING "macOS bundle identifier")
 set(UNLEASHED_RECOMP_SPARKLE_FEED_URL "https://github.com/koels/UnleashedRecomp-macOS/releases/latest/download/appcast.xml" CACHE STRING "Sparkle appcast URL")
 # Public half of the key stored in the keychain under the "unleashed-recomp-macos" account.
-set(UNLEASHED_RECOMP_SPARKLE_PUBLIC_KEY "Jt6cOSfJptp74KNHgW8ZKea+odZg7rn3TpJ1l5xlTaQ=" CACHE STRING "Sparkle EdDSA public key (from generate_keys)")
+set(UNLEASHED_RECOMP_SPARKLE_PUBLIC_KEY "Y52f/65lp7BPzHkGrxAjOnD1fjXPh9EjK4h5d1sVN8Q=" CACHE STRING "Sparkle EdDSA public key (from generate_keys)")
 
 if (APPLE)
     enable_language(OBJC OBJCXX)

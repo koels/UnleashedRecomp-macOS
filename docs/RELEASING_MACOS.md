@@ -4,13 +4,15 @@ Updates are delivered with [Sparkle 2](https://sparkle-project.org). The feed de
 
 ## One-time setup
 
-1. The EdDSA key pair already exists: the private key is in the login keychain under the `unleashed-recomp-macos` account, and its public key is the default of `UNLEASHED_RECOMP_SPARKLE_PUBLIC_KEY` in `CMakeLists.txt`. Pass `--account unleashed-recomp-macos` to every Sparkle tool so it uses this key and not another project's.
+1. The EdDSA key pair already exists: the private key is in the login keychain under Sparkle's default account, and its public key is the default of `UNLEASHED_RECOMP_SPARKLE_PUBLIC_KEY` in `CMakeLists.txt`. This key replaced the original one in v1.0.8 after that key was lost, so v1.0.7 and older can't update in-game.
 
-Back up the private key somewhere safe. Without it you can't ship updates to existing installs:
+Back up the private key somewhere safe, such as a password manager. Without it you can't ship updates to existing installs:
 
 ```bash
-out/build/macos-release/Sparkle-2.6.4/bin/generate_keys --account unleashed-recomp-macos -x <backup file>
+out/build/macos-release/Sparkle-2.6.4/bin/generate_keys -x <backup file>
 ```
+
+To restore it on a new Mac, run `generate_keys -f <backup file>`.
 
 ## Each release
 
@@ -43,7 +45,7 @@ ditto -c -k --keepParent "out/build/macos-release/UnleashedRecomp/Unleashed Reco
 5. Generate the appcast from a folder of release zips. This signs each update with your private key:
 
 ```bash
-out/build/macos-release/Sparkle-2.6.4/bin/generate_appcast --account unleashed-recomp-macos --download-url-prefix "https://github.com/koels/UnleashedRecomp-macOS/releases/download/<tag>/" <folder with zips>
+out/build/macos-release/Sparkle-2.6.4/bin/generate_appcast --download-url-prefix "https://github.com/koels/UnleashedRecomp-macOS/releases/download/<tag>/" <folder with zips>
 ```
 
    Then fix two things `generate_appcast` gets wrong before uploading:
