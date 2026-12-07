@@ -6,8 +6,6 @@
 inline const char* g_whatsNew =
     "What's new\n"
     "\n"
-    "- Install and manage mods: menu bar > Mods.\n"
-    "- Screenshots with Cmd+Shift+S or F12.\n"
-    "- Rebind controller buttons in Options > Input.\n"
-    "- New Tweaks tab, and pausing when you switch apps.\n"
-    "- Cmd+, opens Options; Cmd+F toggles fullscreen.";
+    "- Leaving fullscreen no longer freezes the game.\n"
+    "- Updates are signed with a new key, so future\n"
+    "  updates install in-game again.";
