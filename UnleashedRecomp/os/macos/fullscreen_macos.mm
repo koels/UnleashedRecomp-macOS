@@ -25,6 +25,11 @@ void os::macos::SetFullscreenMenuBar(bool isEnabled)
     });
 }
 
+bool os::macos::IsWindowFullscreen(void* nsWindow)
+{
+    return (((__bridge NSWindow*)nsWindow).styleMask & NSWindowStyleMaskFullScreen) != 0;
+}
+
 double os::macos::GetBackingScale(void* nsWindow)
 {
     return ((__bridge NSWindow*)nsWindow).backingScaleFactor;

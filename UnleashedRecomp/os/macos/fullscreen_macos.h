@@ -7,6 +7,10 @@ namespace os::macos
     // Lets the menu bar and Dock slide in when the cursor reaches the screen edge in fullscreen.
     void SetFullscreenMenuBar(bool isEnabled);
 
+    // Whether the window is actually in a fullscreen Space right now, however it got there
+    // (our toggle, the green button, Ctrl+Cmd+F or the View menu).
+    bool IsWindowFullscreen(void* nsWindow);
+
     // Native pixels per point of the screen the window is on.
     double GetBackingScale(void* nsWindow);
 

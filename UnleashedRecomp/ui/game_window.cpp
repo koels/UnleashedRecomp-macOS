@@ -80,6 +80,10 @@ int Window_OnSDLEvent(void*, SDL_Event* event)
                         Config::WindowState = GameWindow::SetMaximised(Config::WindowState == EWindowState::Maximised);
                     }
 
+#ifdef __APPLE__
+                    GameWindow::UpdateOutputScale();
+#endif
+
                     // Block holding ALT+ENTER spamming window changes.
                     if (!isCmdF)
                         m_isFullscreenKeyReleased = false;
@@ -287,6 +291,23 @@ void GameWindow::Init(const char* sdlVideoDriver)
 
 void GameWindow::Update()
 {
+#ifdef __APPLE__
+    // macOS can leave (or enter) the fullscreen Space without SDL: the green button, Ctrl+Cmd+F
+    // and the View menu all do. SDL then still thinks the window is fullscreen and pushes it back
+    // into a Space at the windowed size, which leaves the game frozen. Follow the real state.
+    bool isNativeFullscreen = os::macos::IsWindowFullscreen(s_renderWindow.window);
+
+    if (isNativeFullscreen != IsFullscreen() && !s_isChangingDisplay)
+    {
+        Config::Fullscreen = SetFullscreen(isNativeFullscreen);
+
+        if (Config::Fullscreen)
+            Config::Monitor = GetDisplay();
+
+        UpdateOutputScale();
+    }
+#endif
+
     if (!GameWindow::IsFullscreen() && !GameWindow::IsMaximised() && !s_isChangingDisplay)
     {
         Config::WindowX = GameWindow::s_x;
