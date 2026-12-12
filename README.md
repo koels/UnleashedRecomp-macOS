@@ -8,6 +8,10 @@
 
 An unofficial, macOS-focused fork of [Unleashed Recompiled](https://github.com/hedge-dev/UnleashedRecomp), the static recompilation of the Xbox 360 version of Sonic Unleashed. It runs natively on Apple silicon, with no Rosetta, Wine or Game Porting Toolkit.
 
+> [!IMPORTANT]
+> **On v1.0.7 or older? Download [v1.0.8](https://github.com/koels/UnleashedRecomp-macOS/releases/tag/v1.0.8) manually once.**
+> The key that signs in-game updates was lost and replaced, so older versions show an update error instead of installing it. Download the zip and replace your old app. Your saves, settings and installed game are kept. From v1.0.8 on, in-game updates work normally again.
+
 **Looking for Windows or Linux?** Use the [original project](https://github.com/hedge-dev/UnleashedRecomp). This fork only targets macOS.
 
 **This project does not include any game assets. You must provide the files from your own legally acquired copy of the game.**
